@@ -1,5 +1,5 @@
-# Temiz bir ortamda exe paketi üretir: .\derle.ps1 -Surum 1.0.0
-param([string]$Surum = "1.0.0")
+# Temiz bir ortamda exe paketi üretir: .\derle.ps1 -Surum 1.1.0
+param([string]$Surum = "1.1.0")
 $ErrorActionPreference = "Stop"
 $kok = $PSScriptRoot
 $d = "$kok\.derleme"

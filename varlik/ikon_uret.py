@@ -7,6 +7,14 @@ from playwright.sync_api import sync_playwright
 KOK = Path(__file__).resolve().parent.parent
 svg = (KOK / "varlik" / "logo.svg").read_text("utf-8")
 
+(KOK / "docs" / "favicon.svg").write_text(svg, encoding="utf-8")
+import re
+for ad in ("pc.html", "telefon.html"):
+    yol = KOK / ad
+    isaret = svg.strip().replace('role="img" aria-label="Demir Drop"', 'aria-hidden="true"')
+    yeni = re.sub(r"<h1><svg.*?</svg>", "<h1>" + isaret, yol.read_text("utf-8"), count=1, flags=re.S)
+    yol.write_text(yeni, encoding="utf-8")
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     s = b.new_page(viewport={"width": 1024, "height": 1024})

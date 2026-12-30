@@ -1,63 +1,58 @@
-<div align="center">
+[![Demir Drop — iPhone ile Windows arasında kablosuz dosya aktarımı](docs/img/kapak.png)](https://berkdemir18.github.io/Demir-Drop/)
 
-<img src="docs/favicon.svg" width="96" alt="Demir Drop">
+<p align="center">
+  <a href="https://github.com/berkdemir18/Demir-Drop/releases/download/v1.1.0/DemirDrop-1.1.0-windows-x64.zip"><strong>Windows için indir · v1.1.0</strong></a> ·
+  <a href="https://berkdemir18.github.io/Demir-Drop/">Tanıtım sitesi</a> ·
+  <a href="README.en.md">English</a> ·
+  <a href="https://github.com/berkdemir18/Demir-Drop/releases/latest">Sürüm notları</a>
+</p>
 
-# Demir Drop
+**Demir Drop**, iPhone ve Windows arasında aynı yerel ağ üzerinden fotoğraf, video, dosya ve metin aktarır. Bilgisayarda uygulamayı aç, iPhone kamerasıyla QR kodunu tara. Telefon tarafında Safari yeterli.
 
-**AirDrop Windows'a gelmedi. Demir geldi.**
+![Windows uygulamasında bağlantı kodu, gönderim alanı ve gelen fotoğraflar](docs/img/pc.webp)
 
-iPhone ile Windows arasında fotoğraf, video, dosya ve metin atar.
-Aynı modem yeterli. Hesap yok, bulut yok, kablo yok.
+## Üç adımda başla
 
-[**Tanıtım sayfası**](https://berkdemir18.github.io/Demir-Drop/) ·
-[**İndir**](https://github.com/berkdemir18/Demir-Drop/releases/latest)
+1. Windows 10 veya 11 x64 için [ZIP paketini indir](https://github.com/berkdemir18/Demir-Drop/releases/latest), klasöre çıkar ve `DemirDrop.exe` dosyasını aç. Uygulama WebView2 kullanır. Paket kod imzalı olmadığı için Windows uyarı gösterebilir.
+2. İki cihazı aynı güvenilir ağa bağla. Windows güvenlik duvarında yerel ağ erişimine izin ver. Uygulama TCP `8765` bağlantı noktasını kullanır.
+3. **Uygulamadaki QR kodunu** iPhone kamerasıyla tara. Yukarıdaki görseldeki kod örnektir.
 
-<img src="docs/img/pc.webp" alt="Demir Drop penceresi">
+> [!IMPORTANT]
+> Aktarım şifresiz HTTP üzerinden gerçekleşir. Yalnızca güvendiğin ağlarda kullan. QR kodunu, Safari adresini ve kestirme bağlantılarını paylaşma. Adresi bilen ve bilgisayara ağ üzerinden ulaşabilen biri aktarımlara erişebilir.
 
-</div>
+## İki yönde de gönder
 
-## Ne yapar
+| Yapmak istediğin | Nasıl yaparsın? |
+| --- | --- |
+| iPhone’dan PC’ye fotoğraf gönder | Safari’de **Fotoğraf veya dosya seç** düğmesine dokun. Gelen dosyaları Windows’ta `İndirilenler\iPhone Drop` içinde bulabilirsin. |
+| PC’den iPhone’a dosya gönder | Dosyayı pencereye sürükle veya sağ tıklayıp **Gönder → iPhone’a At** seçeneğini kullan. Safari’de önizlemeyi kontrol edip kabul et. Klasörler ZIP olarak gönderilir. |
+| Bağlantı veya metin paylaş | İki cihazdan da gönderebilirsin. iPhone’dan gelen metni Windows’ta Ctrl+V ile yapıştır. |
+| Orijinal fotoğrafı aktar | Safari dosya seçerken HEIC’i JPEG’e çevirebilir. **Paylaş menüsüne ekle** bölümünden iPhone kestirmelerini kur. |
 
-- **PC'den iPhone'a:** dosyaya sağ tıkla, Gönder > `iPhone'a At`. Telefonda önizlemeli Kabul Et / Reddet kartı çıkar.
-- **iPhone'dan PC'ye:** sayfadan seç ya da kestirmeyle galerideki Paylaş menüsünden at. Gelenler `İndirilenler\iPhone Drop` klasörüne düşer.
-- **Metin ve link:** iki yönde de. PC'ye gelen metin panoya kopyalanır.
-- **Dosyaya dokunmaz:** gelen baytlar olduğu gibi yazılır. Klasör atarsan zipleyip gönderir.
+<p align="center">
+  <img src="docs/img/telefon-ana.webp" width="38%" alt="Safari'de gönderilecek cihaz ve dosya seçimi">
+  &nbsp;&nbsp;
+  <img src="docs/img/telefon-kart.webp" width="38%" alt="iPhone'da gelen fotoğrafın önizlemesi">
+</p>
 
-iPhone'a uygulama kurulmaz, Safari yeter.
+## Bağlantı ipuçları
 
-## Kurulum
+- iPhone’da Safari sayfası kapalıysa gelenler sayfayı tekrar açınca görünür. Demir Drop, Apple AirDrop listesinden bağımsız çalışır.
+- Bilgisayarın IP adresi değiştiyse yeni QR kodunu tara. Misafir ağları cihazların birbirini görmesini engelleyebilir.
+- İlk açılışta masaüstü ve Gönder menüsü kısayolları oluşur. Pencereyi kapattığında uygulama sistem tepsisinde çalışmaya devam eder.
+- Telefonda görünen adı değiştirmek için `%APPDATA%\DemirDrop\ayar.json` içindeki `pc_adi` alanını düzenle. Bu dosyayı paylaşma.
 
-1. [Son sürümden](https://github.com/berkdemir18/Demir-Drop/releases/latest) zip'i indir, aç, `DemirDrop.exe`'yi çalıştır. Kod imzası olmadığı için Windows uyarabilir: Ek bilgi > Yine de çalıştır.
-2. Güvenlik duvarı iznini onayla. Yalnızca yerel ağa `8765` portunu açar.
-3. Penceredeki QR'ı iPhone kamerasıyla okut. Telefon Wi-Fi'da ve PC'yle aynı modemde olmalı.
+## Geliştirme
 
-İlk açılışta masaüstü ve Gönder menüsü kısayolları oluşur.
-
-**Paylaş menüsü ve Fotoğraflar için:** telefon sayfasında `Paylaş menüsüne ekle`ye bas, iki kestirmeyi adım adım kur.
-
-## Bilmen gerekenler
-
-- iPhone'un AirDrop listesinde çıkmaz, Apple dışarıdan cihaz eklettirmiyor. Paylaş menüsünde kestirme olarak çıkar.
-- Bağlantı **şifresiz HTTP**. Ev gibi güvendiğin ağda kullan.
-- QR'daki adres parola gibidir, paylaşma. Adresi bilmeyen 404 görür.
-- Telefondaki sayfa kapalıyken PC'den atılan şey kendiliğinden ekrana düşmez, sayfayı açınca kart çıkar.
-- Safari'nin dosya seçicisi HEIC fotoğrafı JPEG'e çevirebilir. Orijinal için kestirmeyi kullan.
-- Modem PC'ye yeni IP verirse QR'ı yeniden okut.
-- Pencere için WebView2 gerekir. Windows 11'de hazır gelir.
-
-Bilgisayarın telefonda görünen adı `%APPDATA%\DemirDrop\ayar.json` içindeki `pc_adi`.
-
-## Kaynaktan çalıştırma
+Windows’ta Python 3.12 ile çalıştırmak, test etmek ve paketlemek için aşağıdaki komutları kullanabilirsin.
 
 ```powershell
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m unittest test_demirdrop
 pythonw demirdrop.pyw
+.\derle.ps1 -Surum 1.1.0
 ```
 
-Test: `python -m unittest test_demirdrop` · Exe paketi: `.\derle.ps1 -Surum 1.0.0`
+[Hata bildir](https://github.com/berkdemir18/Demir-Drop/issues/new) · [MIT lisansı](LICENSE) · [Manrope lisansı](docs/Manrope-OFL.txt)
 
-## Lisans
-
-[MIT](LICENSE). Yapay zekâ desteğiyle geliştirildi.
-
-AirDrop, Apple Inc.'in markasıdır. Bu projenin Apple'la ilgisi yoktur.
+Yapay zekâ desteğiyle geliştirildi. AirDrop, Apple Inc.’in markasıdır. Demir Drop’un Apple ile bağlantısı yoktur.

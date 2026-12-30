@@ -23,7 +23,10 @@ cikti = KOK / "docs" / "img"
 kok = f"http://127.0.0.1:{PORT}/k/{TOKEN}/"
 
 merkez = server.Merkez(TOKEN, d / "gelen", pc_adi="Bilgisayarım")
-sunucu = server.baslat(merkez, PORT, lambda: {"ip": "192.168.1.20", "port": 8765, "kural": True, "baslangic": False})
+import threading
+yerel = type("Vitrin", (server.Isleyici,), {"merkez": merkez, "pc_durumu": staticmethod(lambda: {"ip": "192.168.1.20", "port": 8765, "kural": True, "baslangic": False})})
+sunucu = server.Sunucu(("127.0.0.1", PORT), yerel)
+threading.Thread(target=sunucu.serve_forever, daemon=True).start()
 
 # Galeri, Demir'in kendi sahneleriyle dolsun
 for ad, kaynak in (("IMG_2041.jpg", "07-cay.png"), ("IMG_2042.jpg", "08-gezegen.png"), ("IMG_2043.jpg", "02-pit-stop.png"), ("IMG_2044.jpg", "04-gece-03.png")):
@@ -68,6 +71,5 @@ for ad in ("pc", "telefon-ana", "telefon-kart"):
     else:
         g.thumbnail((780, 1700))
     g.save(y.with_suffix(".webp"), quality=86, method=6)
-    if ad != "pc":
-        y.unlink()
+    y.unlink()
 print("hazır")

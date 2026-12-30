@@ -1,22 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Demir Drop">
   <defs>
-    <linearGradient id="z" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cb2ff"/><stop offset="1" stop-color="#0a6be0"/></linearGradient>
-    <clipPath id="k"><rect width="512" height="512" rx="114"/></clipPath>
+    <linearGradient id="graphite" x2=".8" y2="1">
+      <stop stop-color="#37363a"/><stop offset=".5" stop-color="#1b1b1e"/><stop offset="1" stop-color="#0e0e11"/>
+    </linearGradient>
+    <linearGradient id="satin" x2="1" y2=".5">
+      <stop stop-color="#bf9460"/><stop offset=".34" stop-color="#ffebc9"/><stop offset=".7" stop-color="#e9c390"/><stop offset="1" stop-color="#fff0d4"/>
+    </linearGradient>
+    <linearGradient id="fold" x2=".45" y2="1">
+      <stop stop-color="#fff4db"/><stop offset="1" stop-color="#af804a"/>
+    </linearGradient>
   </defs>
-  <g clip-path="url(#k)">
-    <rect width="512" height="512" fill="url(#z)"/>
-    <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="30">
-      <path d="M176 200a80 80 0 0 1 160 0"/>
-      <path d="M112 192a144 144 0 0 1 288 0" opacity=".82"/>
-      <path d="M48 184a208 208 0 0 1 416 0" opacity=".55"/>
-    </g>
-    <rect x="226" y="176" width="60" height="46" rx="14" fill="#25221f"/>
-    <path d="M170 208h172q15 0 18 15l44 217H108l44-217q3-15 18-15Z" fill="#25221f"/>
-    <path d="M152 300l9-48q3-14 18-20l26-8q-30 20-53 76ZM360 340l-10-48 18 96Z" fill="#d9601a"/>
-    <path d="M164 298h78q-3 50-39 50t-39-50ZM270 298h78q-3 50-39 50t-39-50Z" fill="#f4e8cf"/>
-    <path d="M186 298h34q0 22-17 22t-17-22ZM292 298h34q0 22-17 22t-17-22Z" fill="#14120f"/>
-    <path d="M240 272h32l13 94h-58Z" fill="#4c4640"/>
-    <path d="M78 512v-98q178 42 356 0v98Z" fill="#14120f"/>
-    <path d="M96 512v-92l44 8v84ZM182 512v-76l48 4v72ZM282 512v-72l48-4v76ZM372 512v-84l44-8v92Z" fill="#f4e8cf"/>
-  </g>
+  <rect x="4" y="4" width="504" height="504" rx="120" fill="url(#graphite)" stroke="#454347" stroke-width="6"/>
+  <path fill="url(#satin)" d="M102 91h136c101 0 178 66 178 165s-77 165-178 165H102l61-119 104 51 69-191-176 48Z"/>
+  <path fill="url(#fold)" d="m68 253 239-67-147 98z"/>
+  <path fill="#a57747" d="m160 284 147-98-117 105-30 44z"/>
+  <path fill="#ffe9bf" d="m160 335 30-44 25 12z"/>
+  <path fill="url(#satin)" d="m188 286 119-100-52 132z"/>
 </svg>
